@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MNT</title>
+    
+        <link rel="icon" type="image/png" href="favicon.jpg">
+        <link rel="stylesheet" href="MNT.css">
+        <script src="MNT.js"></script>
+    </head>
+    
+    <body>
+        <header>
+            <img src="logo.jpg" alt="MNT Logo" class="site-logo">
+        </header>
+        <div id="cartButton" onclick="openCart()">
+            🛒
+            <div id="cartCount">0</div>
+            <div>סל קניות</div>
+        </div>
+    
+    
+<div class="products">
+<div class="card" onclick="openProduct('קורדרוי בורדו','קורדרוי בורדו.jpg')">
+    <img src="קורדרוי בורדו.jpg">
+    <h3>קורדרוי בורדו</h3>
+</div>
+<div class="card" onclick="openProduct('קורדרוי חום','קורדרוי חום.jpg')">
+    <img src="קורדרוי חום.jpg">
+    <h3>קורדרוי חום</h3>
+</div>
+<div class="card" onclick="openProduct('תכלת כחול','תכלת כחול.jpg')">
+    <img src="תכלת כחול.jpg">
+    <h3>תכלת כחול</h3>
+</div>
+<div class="card" onclick="openProduct('מנדלות כחול', 'מנדלות כחול.jpg')">
+    <img src="מנדלות כחול.jpg">
+    <h3>מנדלות כחול</h3>
+</div>
+<div class="card" onclick="openProduct('חום משובץ','משובץ חום.jpg')">
+    <img src="משובץ חום.jpg">
+    <h3>חום משובץ</h3>
+</div>
+<div class="card" onclick="openProduct('קורדרוי ירוק','קורדרוי ירוק.jpg')">
+    <img src="קורדרוי ירוק.jpg">
+    <h3>קורדרוי ירוק</h3>
+</div>
+<div class="card" onclick="openProduct('חום בז','חום בז.jpg')">
+    <img src="חום בז.jpg" alt="חום בז">
+    <h3>חום בז</h3>
+</div>
+<div class="card" onclick="openProduct('כחול משובץ','משובץ כחול.jpg')">
+    <img src="משובץ כחול.jpg">
+    <h3>כחול משובץ</h3>
+</div>
+</div>
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <h2>סל קניות</h2>
+        <div id="cartItems"></div>
+        <button id="paymentBtn"
+        class="cart-btn"
+        onclick="goToPayment()">
+    לסיום ההזמנה
+</button> 
+        <button onclick="closeCart()" class="close-cart-btn">
+            סגירה
+        </button>
+    </div>
+</div>
+<div class="modal" id="productModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 id="productTitle"></h2>
+
+        <img id="productImage" src="">
+
+        <h3>בחירת גודל</h3>
+
+        <button class="size-btn" onclick="chooseSize('S',8)">8₪ - S</button>
+        <button class="size-btn" onclick="chooseSize('M',10)">10₪ - M</button>
+        <button class="size-btn" onclick="chooseSize('L',12)">12₪ - L</button>
+        <button class="size-btn" onclick="chooseSize('XL',14)">14₪ - XL</button>
+    </div>
+</div>
+<div id="messageBox">
+    <span id="messageText"></span>
+</div>
+    </body>
+    </html>

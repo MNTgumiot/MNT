@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סיום הזמנה</title>
+<link rel="icon" type="image/png" href="favicon.jpg">
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+    text-align:center;
+    padding:40px;
+}
+h1{
+    color:#c98a3d;
+    font-size:52px;
+    font-family:"David", serif;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+.box{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border:4px solid #d59d53;
+    border-radius:25px;
+    box-shadow:
+        0 0 10px rgba(213,157,83,0.5),
+        0 10px 30px rgba(0,0,0,0.15);
+}
+
+button{
+    width:50%;
+    padding:40px;
+    margin:10px 0;
+    border:none;
+    background:#f9dbb1;
+    color:rgb(109, 96, 37);
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+button:hover{
+    background:#f5d6a8;
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0, 0, 0, 0.805);
+}
+h3{
+    color:#b8863b;
+    font-size:34px;
+    font-family:Aharoni, Arial, sans-serif;
+    text-shadow:1px 1px 3px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+input{
+    width:90%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #816d27;
+    border-radius:8px;
+}
+
+#cashSection,
+#creditSection{
+    display:none;
+    margin-top:20px;
+}
+#creditSection{
+    text-align:center;
+}
+p{
+    color:#b8863b;
+    font-size:34px;
+    font-family:Aharoni, Arial, sans-serif;
+    text-shadow:1px 1px 3px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+    <div class="box">
+<h1>סיום הזמנה</h1>
+
+<button onclick="showCash()">
+לתשלום במזומן
+</button>
+
+<button onclick="showCredit()" style="display:none;">
+    לתשלום באשראי
+    </button>
+
+<div id="cashSection">
+
+    <h3>תשלום במזומן</h3>
+    
+    <input type="text" id="cashPhone" placeholder="מספר טלפון" required>
+    
+    <p>
+    בעת קבלת ההזמנה - הביאי את התשלום במדויק.
+    </p>
+    
+    <button onclick="confirmCashOrder()">
+    אישור הזמנה
+    </button>
+    
+    </div>
+
+    <div id="creditSection" style="display:none">
+
+    <h3>פרטי אשראי</h3>
+    
+    <input type="text" id="fullName" placeholder="שם בעל הכרטיס" required>
+    
+    <input type="text" id="phone" placeholder="מספר טלפון" required>
+    
+    <input type="text" id="cardNumber" placeholder="מספר כרטיס אשראי" required>
+    
+    <input type="text"
+       id="expiry"
+       placeholder="MM/YY"
+       maxlength="5"
+       oninput="if(this.value.length==2 && !this.value.includes('/')) this.value += '/'"
+       required>
+    
+    <input type="text" id="cvv" placeholder="3 ספרות בגב הכרטיס" required>
+
+    <button onclick="confirmPayment()">
+    אישור תשלום
+    </button>
+    
+    </div>
+</div>
+<script>
+function showCash(){
+    document.getElementById("cashSection").style.display="block";
+    document.getElementById("creditSection").style.display="none";
+}
+
+function showCredit(){
+    return;
+}
+
+
+function confirmCashOrder(){
+
+let phone = document.getElementById("cashPhone").value.trim();
+
+if(!/^0\d{8,9}$/.test(phone)){
+    alert("יש להזין מספר טלפון תקין");
+    return;
+}
+
+window.open(
+    "https://docs.google.com/forms/d/e/1FAIpQLSfGGWuOUz6AUF-6Q_sBhIBfTJcVIgKZhyXqTze47-0R650vgg/viewform?usp=header",
+    "_blank"
+);
+
+showSuccess();
+}
+
+function confirmPayment(){
+
+let fullName = document.getElementById("fullName").value.trim();
+let phone = document.getElementById("phone").value.trim();
+let cardNumber = document.getElementById("cardNumber").value.trim();
+let expiry = document.getElementById("expiry").value.trim();
+let cvv = document.getElementById("cvv").value.trim();
+
+if(!/^[א-תA-Za-z\s]+$/.test(fullName)){
+    alert("שם בעל הכרטיס חייב להכיל אותיות בלבד");
+    return;
+}
+
+if(!/^0\d{8,9}$/.test(phone)){
+    alert("יש להזין מספר טלפון תקין");
+    return;
+}
+
+if(!/^\d{16}$/.test(cardNumber)){
+    alert("מספר האשראי חייב להכיל 16 ספרות");
+    return;
+}
+
+if(!/^\d{3}$/.test(cvv)){
+    alert("יש להזין 3 ספרות בגב הכרטיס");
+    return;
+}
+
+if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)){
+    alert("יש להזין תוקף בפורמט MM/YY");
+    return;
+}
+
+let parts = expiry.split("/");
+let month = parseInt(parts[0]);
+let year = 2000 + parseInt(parts[1]);
+
+let today = new Date();
+let currentMonth = today.getMonth() + 1;
+let currentYear = today.getFullYear();
+
+if(year < currentYear ||
+  (year === currentYear && month < currentMonth)){
+    alert("כרטיס האשראי אינו בתוקף");
+    return;
+}
+
+showSuccess();
+}
+function showSuccess(){
+    document.body.innerHTML = `
+    <div style="
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(#fff,#f8f5f1);
+        font-family:Aharoni,sans-serif;
+    ">
+        <div style="
+            background:white;
+            padding:50px;
+            border-radius:25px;
+            border:4px solid #d59d53;
+            text-align:center;
+            box-shadow:
+            0 0 10px rgba(213,157,83,0.5),
+            0 10px 30px rgba(0,0,0,0.15);
+            max-width:700px;
+            width:90%;
+        ">
+                <img
+            src="logo.jpg"
+            style="
+                width:180px;
+                height:auto;
+                margin-bottom:20px;
+            ">
+
+            <h1 style="
+                color:#d59d53;
+                font-size:55px;
+                margin:10px 0;
+            ">
+                ההזמנה בוצעה בהצלחה!
+            </h1>
+
+            <p style="
+                font-size:28px;
+                color:#555;
+            ">
+                תודה שהזמנת מ‑MNT גומיות
+            </p>
+
+            <p style="
+                font-size:22px;
+                color:#777;
+                line-height:1.8;
+            ">
+                ברגע שההזמנה שלך תהיה מוכנה,
+                ניצור איתך קשר טלפוני לתיאום המסירה.
+            </p>
+
+            <button
+                onclick="window.location.href='MNT.html'"
+                style="
+                    margin-top:25px;
+                    padding:15px 35px;
+                    border:none;
+                    border-radius:15px;
+                    background:#d59d53;
+                    color:white;
+                    font-size:22px;
+                    cursor:pointer;
+                ">
+                חזרה לחנות
+            </button>
+        </div>
+    </div>
+    `;
+}
+        </script>
+        
+   </body>
+   </html>
