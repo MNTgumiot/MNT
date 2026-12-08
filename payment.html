@@ -150,21 +150,48 @@ function showCredit(){
 
 function confirmCashOrder(){
 
+let name = document.getElementById("customerName").value.trim();
+let studentClass = document.getElementById("customerClass").value.trim();
 let phone = document.getElementById("cashPhone").value.trim();
+
+if(name === ""){
+    alert("יש להזין שם מלא");
+    return;
+}
+
+if(studentClass === ""){
+    alert("יש להזין כיתה");
+    return;
+}
 
 if(!/^0\d{8,9}$/.test(phone)){
     alert("יש להזין מספר טלפון תקין");
     return;
 }
 
-window.open(
-    "https://docs.google.com/forms/d/e/1FAIpQLSfGGWuOUz6AUF-6Q_sBhIBfTJcVIgKZhyXqTze47-0R650vgg/viewform?usp=header",
-    "_blank"
-);
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
 
-showSuccess();
+fetch(
+"https://script.google.com/macros/s/AKfycbzMvMyNRHmI7s7hj0p88xZ2ZgyfjTIiyyRl64a11texhJvZUcJuN993dCNxLzgCdx4naQ/exec",
+{
+    method:"POST",
+    body:JSON.stringify({
+        name:name,
+        phone:phone,
+        studentClass:studentClass,
+        items:cart
+    })
+})
+.then(() => {
+    localStorage.removeItem("cart");
+    showSuccess();
+})
+.catch(() => {
+    alert("שגיאה בשליחת ההזמנה");
+});
+
 }
-
 function confirmPayment(){
 
 let fullName = document.getElementById("fullName").value.trim();
