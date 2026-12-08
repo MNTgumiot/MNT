@@ -141,6 +141,8 @@ if(cart.length === 0){
     return;
 }
 
+localStorage.setItem("cart", JSON.stringify(cart));
+
 window.location.href = "payment.html";
 }
 function showMessage(text){
