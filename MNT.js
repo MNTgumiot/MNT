@@ -49,7 +49,10 @@ closeModal();
 }
 
 function finishOrder(){
-window.location.href = "payment.html";
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.location.href = "payment.html";
 }
 function openCart(){
 
