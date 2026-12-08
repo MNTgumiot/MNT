@@ -154,38 +154,6 @@ fetch(
 
 }
 
-if(!/^0\d{8,9}$/.test(phone)){
-    alert("יש להזין מספר טלפון תקין");
-    return;
-}
-
-if(!/^\d{16}$/.test(cardNumber)){
-    alert("מספר האשראי חייב להכיל 16 ספרות");
-    return;
-}
-
-if(!/^\d{3}$/.test(cvv)){
-    alert("יש להזין 3 ספרות בגב הכרטיס");
-    return;
-}
-
-if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)){
-    alert("יש להזין תוקף בפורמט MM/YY");
-    return;
-}
-
-let parts = expiry.split("/");
-let month = parseInt(parts[0]);
-let year = 2000 + parseInt(parts[1]);
-
-let today = new Date();
-let currentMonth = today.getMonth() + 1;
-let currentYear = today.getFullYear();
-
-if(year < currentYear ||
-  (year === currentYear && month < currentMonth)){
-    alert("כרטיס האשראי אינו בתוקף");
-    return;
 }
 
 showSuccess();
