@@ -88,19 +88,15 @@ p{
     <div class="box">
 <h1>סיום הזמנה</h1>
 
-<button onclick="showCash()">
-לתשלום במזומן
-</button>
+<div id="cashSection" style="display:block">
 
-<button onclick="showCredit()" style="display:none;">
-    לתשלום באשראי
-    </button>
+<h3>פרטי הזמנה</h3>
 
-<div id="cashSection">
+<input type="text" id="customerName" placeholder="שם מלא" required>
 
-    <h3>תשלום במזומן</h3>
-    
-    <input type="text" id="cashPhone" placeholder="מספר טלפון" required>
+<input type="text" id="customerClass" placeholder="כיתה" required>
+
+<input type="text" id="cashPhone" placeholder="מספר טלפון" required>
     
     <p>
     בעת קבלת ההזמנה - הביאי את התשלום במדויק.
@@ -112,41 +108,13 @@ p{
     
     </div>
 
-    <div id="creditSection" style="display:none">
 
-    <h3>פרטי אשראי</h3>
-    
-    <input type="text" id="fullName" placeholder="שם בעל הכרטיס" required>
-    
-    <input type="text" id="phone" placeholder="מספר טלפון" required>
-    
-    <input type="text" id="cardNumber" placeholder="מספר כרטיס אשראי" required>
-    
-    <input type="text"
-       id="expiry"
-       placeholder="MM/YY"
-       maxlength="5"
-       oninput="if(this.value.length==2 && !this.value.includes('/')) this.value += '/'"
-       required>
-    
-    <input type="text" id="cvv" placeholder="3 ספרות בגב הכרטיס" required>
-
-    <button onclick="confirmPayment()">
-    אישור תשלום
-    </button>
-    
-    </div>
 </div>
 <script>
 function showCash(){
     document.getElementById("cashSection").style.display="block";
     document.getElementById("creditSection").style.display="none";
 }
-
-function showCredit(){
-    return;
-}
-
 
 function confirmCashOrder(){
 
@@ -191,18 +159,6 @@ fetch(
     alert("שגיאה בשליחת ההזמנה");
 });
 
-}
-function confirmPayment(){
-
-let fullName = document.getElementById("fullName").value.trim();
-let phone = document.getElementById("phone").value.trim();
-let cardNumber = document.getElementById("cardNumber").value.trim();
-let expiry = document.getElementById("expiry").value.trim();
-let cvv = document.getElementById("cvv").value.trim();
-
-if(!/^[א-תA-Za-z\s]+$/.test(fullName)){
-    alert("שם בעל הכרטיס חייב להכיל אותיות בלבד");
-    return;
 }
 
 if(!/^0\d{8,9}$/.test(phone)){
