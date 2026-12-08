@@ -133,6 +133,8 @@ if(!/^0\d{8,9}$/.test(phone)){
 
 let cart =
 JSON.parse(localStorage.getItem("cart")) || [];
+    
+    alert(JSON.stringify(cart));
 
 fetch(
 "https://script.google.com/macros/s/AKfycbzMvMyNRHmI7s7hj0p88xZ2ZgyfjTIiyyRl64a11texhJvZUcJuN993dCNxLzgCdx4naQ/exec",
