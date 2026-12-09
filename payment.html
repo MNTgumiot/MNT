@@ -99,9 +99,9 @@ p{
     בעת קבלת ההזמנה - הביאי את התשלום במדויק.
     </p>
     
-    <button onclick="confirmCashOrder()">
-    אישור הזמנה
-    </button>
+    <button id="orderBtn" onclick="confirmCashOrder()">
+אישור הזמנה
+</button>
     
     </div>
 
@@ -111,6 +111,14 @@ p{
 <script>
 
 function confirmCashOrder(){
+    let btn = document.getElementById("orderBtn");
+
+if(btn.disabled){
+    return;
+}
+
+btn.disabled = true;
+btn.innerText = "שולח הזמנה...";
 
 let name = document.getElementById("customerName").value.trim();
 let studentClass = document.getElementById("customerClass").value.trim();
@@ -150,6 +158,8 @@ fetch(
     showSuccess();
 })
 .catch(() => {
+    btn.disabled = false;
+    btn.innerText = "אישור הזמנה";
     alert("שגיאה בשליחת ההזמנה");
 });
 
