@@ -166,14 +166,25 @@ function confirmCashOrder(){
 fetch(
     "https://script.google.com/macros/s/AKfycbwVv6SF0R0TV7lByvt6-KYGG9MMRoKtyTxGdFvwdXhAQOKGQrJbubElWHdY5d5HluwR/exec",
     {
-        method:"POST",
-        body:JSON.stringify({
-            name:name,
-            phone:phone,
-            studentClass:studentClass,
-            notes:notes,
-            items:cart
+        method: "POST",
+        body: JSON.stringify({
+            name: name,
+            phone: phone,
+            studentClass: studentClass,
+            notes: notes,
+            items: cart
         })
+    }
+)
+.then(() => {
+    localStorage.removeItem("cart");
+    showSuccess();
+})
+.catch(() => {
+    btn.disabled = false;
+    btn.innerText = "אישור הזמנה";
+    alert("שגיאה בשליחת ההזמנה");
+});
     }
 )
     .then(() => {
