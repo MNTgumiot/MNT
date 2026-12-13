@@ -163,15 +163,16 @@ let cart =
 JSON.parse(localStorage.getItem("cart")) || [];
 
 fetch(
-https://script.google.com/macros/s/AKfycbwVv6SF0R0TV7lByvt6-KYGG9MMRoKtyTxGdFvwdXhAQOKGQrJbubElWHdY5d5HluwR/exec
+"https://script.google.com/macros/s/AKfycbwVv6SF0R0TV7lByvt6-KYGG9MMRoKtyTxGdFvwdXhAQOKGQrJbubElWHdY5d5HluwR/exec",
+{
     method:"POST",
-body:JSON.stringify({
-    name:name,
-    phone:phone,
-    studentClass:studentClass,
-    notes:"טסט הערות",
-    items:cart
-})
+    body:JSON.stringify({
+        name:name,
+        phone:phone,
+        studentClass:studentClass,
+        notes:notes,
+        items:cart
+    })
 })
 .then(() => {
     localStorage.removeItem("cart");
