@@ -164,7 +164,8 @@ function confirmCashOrder(){
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
     fetch(
-        "https://script.google.com/macros/s/AKfycbwVv6SF0R0TV7lByvt6-KYGG9MMRoKtyTxGdFvwdXhAQOKGQrJbubElWHdY5d5HluwR/exec",
+    "https://script.google.com/macros/s/AKfycbwVv6SF0R0TV7lByvt6-KYGG9MMRoKtyTxGdFvwdXhAQOKGQrJbubElWHdY5d5HluwR/exec",
+
         {
             method: "POST",
             body: JSON.stringify({
@@ -185,35 +186,6 @@ function confirmCashOrder(){
         btn.innerText = "אישור הזמנה";
         alert("שגיאה בשליחת ההזמנה");
     });
-}
-.catch(() => {
-    btn.disabled = false;
-    btn.innerText = "אישור הזמנה";
-    alert("שגיאה בשליחת ההזמנה");
-});
-    }
-)
-    .then(() => {
-        localStorage.removeItem("cart");
-        showSuccess();
-    })
-    .catch(() => {
-        btn.disabled = false;
-        btn.innerText = "אישור הזמנה";
-        alert("שגיאה בשליחת ההזמנה");
-    });
-}
-    
-.then(() => {
-    localStorage.removeItem("cart");
-    showSuccess();
-})
-.catch(() => {
-    btn.disabled = false;
-    btn.innerText = "אישור הזמנה - הערות";
-    alert("שגיאה בשליחת ההזמנה");
-});
-
 }
 
 function showSuccess(){
