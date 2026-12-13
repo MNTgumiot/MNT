@@ -131,49 +131,61 @@ p{
 <script>
 
 function confirmCashOrder(){
+
     let btn = document.getElementById("orderBtn");
 
-if(btn.disabled){
-    return;
-}
+    if(btn.disabled){
+        return;
+    }
 
-btn.disabled = true;
-btn.innerText = "שולח הזמנה עם הערות...";
+    let name = document.getElementById("customerName").value.trim();
+    let studentClass = document.getElementById("customerClass").value.trim();
+    let phone = document.getElementById("cashPhone").value.trim();
+    let notes = document.getElementById("customerNotes").value.trim();
 
-let name = document.getElementById("customerName").value.trim();
-let studentClass = document.getElementById("customerClass").value.trim();
-let phone = document.getElementById("cashPhone").value.trim();
-let notes = document.getElementById("customerNotes").value.trim();
-if(name === ""){
-    alert("יש להזין שם מלא");
-    return;
-}
+    if(name === ""){
+        alert("יש להזין שם מלא");
+        return;
+    }
 
-if(studentClass === ""){
-    alert("יש להזין כיתה");
-    return;
-}
+    if(studentClass === ""){
+        alert("יש להזין כיתה");
+        return;
+    }
 
-if(!/^0\d{8,9}$/.test(phone)){
-    alert("יש להזין מספר טלפון תקין");
-    return;
-}
+    if(!/^0\d{8,9}$/.test(phone)){
+        alert("יש להזין מספר טלפון תקין");
+        return;
+    }
 
-let cart =
-JSON.parse(localStorage.getItem("cart")) || [];
+    btn.disabled = true;
+    btn.innerText = "שולח הזמנה...";
 
-fetch(
-"https://script.google.com/macros/s/AKfycbwU5cuG0F1u5sED9qaFiD1muaY_AHreVVR-uF8dChSz0OIuEyAYrffbtYUB6ripiR9LuQ/exec",
-{
-    method:"POST",
-    body:JSON.stringify({
-        name:name,
-        phone:phone,
-        studentClass:studentClass,
-        notes:notes,
-        items:cart
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    fetch(
+        "https://script.google.com/macros/s/AKfycbwU5cuG0F1u5sED9qaFiD1muaY_AHreVVR-uF8dChSz0OIuEyAYrffbtYUB6ripiR9LuQ/exec",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                name: name,
+                phone: phone,
+                studentClass: studentClass,
+                notes: notes,
+                items: cart
+            })
+        }
+    )
+    .then(() => {
+        localStorage.removeItem("cart");
+        showSuccess();
     })
-})
+    .catch(() => {
+        btn.disabled = false;
+        btn.innerText = "אישור הזמנה";
+        alert("שגיאה בשליחת ההזמנה");
+    });
+}
     
 .then(() => {
     localStorage.removeItem("cart");
