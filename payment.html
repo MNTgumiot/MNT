@@ -166,13 +166,13 @@ fetch(
 "https://script.google.com/macros/s/AKfycbwU5cuG0F1u5sED9qaFiD1muaY_AHreVVR-uF8dChSzOOIuEyAYrffbtYUB6ripiR9LuQ/exec",
 {
     method:"POST",
-    body:JSON.stringify({
-        name:name,
-        phone:phone,
-        studentClass:studentClass,
-        notes:notes,
-        items:cart
-    })
+body:JSON.stringify({
+    name:name,
+    phone:phone,
+    studentClass:studentClass,
+    notes:"טסט הערות",
+    items:cart
+})
 })
 .then(() => {
     localStorage.removeItem("cart");
