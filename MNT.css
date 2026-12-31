@@ -343,3 +343,10 @@ h1{
     margin-top: -8px;
     margin-bottom: 5px;
 }
+.card:has(.product-rating) {
+    outline: 4px solid red;
+}
+
+.card:has(.product-rating) .product-rating {
+    background: yellow;
+}
