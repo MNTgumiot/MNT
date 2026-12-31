@@ -187,3 +187,38 @@ document.addEventListener("click", function(event) {
 
     showMessage("תודה על הדירוג! ⭐");
 });
+document.querySelectorAll(".product-rating").forEach(box => {
+    const stars = Array.from(box.querySelectorAll("button"));
+    let selectedRating = 0;
+
+    function paintStars(rating) {
+        stars.forEach((star, index) => {
+            star.textContent = index < rating ? "★" : "☆";
+        });
+    }
+
+    stars.forEach((star, index) => {
+        star.addEventListener("mouseenter", () => {
+            paintStars(index + 1);
+        });
+
+        star.addEventListener("focus", () => {
+            paintStars(index + 1);
+        });
+
+        star.addEventListener("click", () => {
+            selectedRating = index + 1;
+            paintStars(selectedRating);
+        });
+    });
+
+    box.addEventListener("mouseleave", () => {
+        paintStars(selectedRating);
+    });
+
+    box.addEventListener("focusout", event => {
+        if (!box.contains(event.relatedTarget)) {
+            paintStars(selectedRating);
+        }
+    });
+});
