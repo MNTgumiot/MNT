@@ -170,3 +170,20 @@ function updateCartCount(){
 window.onload = function(){
     updateCartCount();
 }
+document.addEventListener("click", function(event) {
+    const button = event.target.closest(".product-rating button");
+
+    if (!button) return;
+
+    event.stopPropagation();
+
+    const ratingBox = button.closest(".product-rating");
+    const buttons = Array.from(ratingBox.querySelectorAll("button"));
+    const rating = buttons.indexOf(button) + 1;
+
+    buttons.forEach((star, index) => {
+        star.textContent = index < rating ? "★" : "☆";
+    });
+
+    showMessage("תודה על הדירוג! ⭐");
+});
