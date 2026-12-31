@@ -297,3 +297,30 @@ h1{
     transform: rotate(35deg);
     border-radius: 5px;
 }
+.product-rating {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    direction: ltr;
+    margin: 12px 0;
+}
+
+.product-rating button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #c9954c;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.product-rating button:hover {
+    transform: scale(1.2);
+}
+
+.rating-average {
+    text-align: center;
+    color: #c9954c;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
