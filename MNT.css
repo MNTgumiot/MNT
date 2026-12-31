@@ -331,4 +331,15 @@ h1{
     margin-top: -5px;
     margin-bottom: 5px;
 }
+.card:has(.product-rating) {
+    height: 550px;
+}
 
+.card:has(.product-rating) h3 {
+    height: 65px;
+}
+
+.card:has(.product-rating) .product-rating {
+    margin-top: -8px;
+    margin-bottom: 5px;
+}
