@@ -58,7 +58,7 @@ h1{
         background:white;
         border-radius:15px;
         overflow:hidden;
-        min-height: 500px;
+        min-height: 550px;
     }
     .card:hover{
         transform:scale(1.03);
