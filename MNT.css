@@ -327,23 +327,4 @@ h1{
     margin-top: -5px;
     margin-bottom: 5px;
 }
-.card {
-    min-height: 0;
-    height: auto;
-}
 
-.card h3 {
-    height: 34px;
-    margin: 0;
-}
-
-.product-rating {
-    margin: -3px 0 6px;
-    padding: 0;
-}
-
-.product-rating button {
-    color: #c9954c;
-    font-size: 30px;
-    line-height: 1;
-}
