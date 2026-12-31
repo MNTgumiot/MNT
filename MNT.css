@@ -54,22 +54,26 @@ h1{
         gap:30px;
         padding:30px;
     }
-    .card{
-        background:white;
-        border-radius:15px;
-        overflow:hidden;
-        min-height: 550px;
-    }
-    .card:hover{
-        transform:scale(1.03);
-    } 
-    .card img{
-        width:100%;
-        height:420px;
-        object-fit:cover;
-        display:block;
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 500px;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
 .card h3 {
-    height: 40px;
+    height: 80px;
     margin: 0;
     display: flex;
     align-items: center;
