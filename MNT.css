@@ -343,4 +343,10 @@ h1{
     margin-top: -8px;
     margin-bottom: 5px;
 }
+.card:has(.product-rating) {
+    outline: none !important;
+}
 
+.card:has(.product-rating) .product-rating {
+    background: transparent !important;
+}
