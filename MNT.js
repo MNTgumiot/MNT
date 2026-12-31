@@ -170,55 +170,47 @@ function updateCartCount(){
 window.onload = function(){
     updateCartCount();
 }
-document.addEventListener("click", function(event) {
-    const button = event.target.closest(".product-rating button");
+document.addEventListener("DOMContentLoaded", function () {
 
-    if (!button) return;
+    document.querySelectorAll(".product-rating").forEach(box => {
 
-    event.stopPropagation();
+        const stars = Array.from(box.querySelectorAll("button"));
+        let selectedRating = 0;
 
-    const ratingBox = button.closest(".product-rating");
-    const buttons = Array.from(ratingBox.querySelectorAll("button"));
-    const rating = buttons.indexOf(button) + 1;
-
-    buttons.forEach((star, index) => {
-        star.textContent = index < rating ? "★" : "☆";
-    });
-
-    showMessage("תודה על הדירוג! ⭐");
-});
-document.querySelectorAll(".product-rating").forEach(box => {
-    const stars = Array.from(box.querySelectorAll("button"));
-    let selectedRating = 0;
-
-    function paintStars(rating) {
-        stars.forEach((star, index) => {
-            star.textContent = index < rating ? "★" : "☆";
-        });
-    }
-
-    stars.forEach((star, index) => {
-        star.addEventListener("mouseenter", () => {
-            paintStars(index + 1);
-        });
-
-        star.addEventListener("focus", () => {
-            paintStars(index + 1);
-        });
-
-        star.addEventListener("click", () => {
-            selectedRating = index + 1;
-            paintStars(selectedRating);
-        });
-    });
-
-    box.addEventListener("mouseleave", () => {
-        paintStars(selectedRating);
-    });
-
-    box.addEventListener("focusout", event => {
-        if (!box.contains(event.relatedTarget)) {
-            paintStars(selectedRating);
+        function paintStars(rating) {
+            stars.forEach((star, index) => {
+                star.textContent = index < rating ? "★" : "☆";
+            });
         }
+
+        stars.forEach((star, index) => {
+
+            star.addEventListener("mouseenter", () => {
+                paintStars(index + 1);
+            });
+
+            star.addEventListener("focus", () => {
+                paintStars(index + 1);
+            });
+
+            star.addEventListener("click", (event) => {
+                event.stopPropagation();
+                selectedRating = index + 1;
+                paintStars(selectedRating);
+                showMessage("תודה על הדירוג! ⭐");
+            });
+        });
+
+        box.addEventListener("mouseleave", () => {
+            paintStars(selectedRating);
+        });
+
+        box.addEventListener("focusout", (event) => {
+            if (!box.contains(event.relatedTarget)) {
+                paintStars(selectedRating);
+            }
+        });
+
     });
+
 });
