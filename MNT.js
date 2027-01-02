@@ -171,6 +171,28 @@ window.onload = function(){
     updateCartCount();
 }
 document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".card:not(.sold-out)").forEach(card => {
+        if (card.querySelector(".product-rating")) return;
+
+        const name = card.querySelector("h3");
+        if (!name) return;
+
+        const rating = document.createElement("div");
+        rating.className = "product-rating";
+        rating.dataset.product = name.textContent.trim();
+
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement("button");
+            star.type = "button";
+            star.textContent = "☆";
+            star.setAttribute("aria-label", "כוכב " + i);
+            rating.appendChild(star);
+        }
+
+        card.appendChild(rating);
+    });
+});
+document.addEventListener("DOMContentLoaded", function () {
 
     document.querySelectorAll(".product-rating").forEach(box => {
 
@@ -214,25 +236,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
-document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".card:not(.sold-out)").forEach(card => {
-        if (card.querySelector(".product-rating")) return;
 
-        const name = card.querySelector("h3");
-        if (!name) return;
-
-        const rating = document.createElement("div");
-        rating.className = "product-rating";
-        rating.dataset.product = name.textContent.trim();
-
-        for (let i = 1; i <= 5; i++) {
-            const star = document.createElement("button");
-            star.type = "button";
-            star.textContent = "☆";
-            star.setAttribute("aria-label", "כוכב " + i);
-            rating.appendChild(star);
-        }
-
-        card.appendChild(rating);
-    });
-});
