@@ -219,6 +219,18 @@ document.addEventListener("DOMContentLoaded", function () {
             star.addEventListener("click", (event) => {
                 event.stopPropagation();
                 selectedRating = index + 1;
+                fetch(RATING_API_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+        type: "rating",
+        product: box.dataset.product,
+        rating: selectedRating
+    })
+});
                 paintStars(selectedRating);
                 showMessage("תודה על הדירוג! ⭐");
             });
