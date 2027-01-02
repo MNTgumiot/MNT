@@ -1,3 +1,4 @@
+const RATING_API_URL = "https://script.google.com/macros/s/AKfycbwVv6SF0R0TV7lByvt6-KYGG9MMRoKtyTxGdFvwdXhAQOKGQrJbubElWHdY5d5HluwR/exec";
 let cart = [];
     function openProduct(name,image){
         document.getElementById("productTitle").innerText = name;
