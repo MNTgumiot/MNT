@@ -249,4 +249,51 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+function showRatings(ratings) {
+    document.querySelectorAll(".product-rating").forEach(box => {
+        const product = box.dataset.product;
+        const data = ratings[product];
+
+        let averageBox = box.parentElement.querySelector(".rating-average");
+
+        if (!averageBox) {
+            averageBox = document.createElement("div");
+            averageBox.className = "rating-average";
+            box.insertAdjacentElement("afterend", averageBox);
+        }
+
+        if (!data || !data.count) {
+            averageBox.textContent = "עדיין אין דירוגים";
+            return;
+        }
+
+        const average = Number(data.average);
+
+        averageBox.textContent =
+            "⭐ " + average.toFixed(1) +
+            " (" + data.count + " דירוגים)";
+    });
+}
+
+function loadRatings() {
+    const oldScript = document.getElementById("ratingsLoader");
+
+    if (oldScript) oldScript.remove();
+
+    const script = document.createElement("script");
+    script.id = "ratingsLoader";
+    script.src =
+        RATING_API_URL +
+        "?callback=showRatings&t=" + Date.now();
+
+    script.onerror = function() {
+        console.error("לא ניתן לטעון את הדירוגים");
+    };
+
+    document.body.appendChild(script);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    loadRatings();
+});
 
